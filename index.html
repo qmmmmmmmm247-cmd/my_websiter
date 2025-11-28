@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar"> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Love Letter 2026</title> 
+<style> 
+body { 
+  margin:0; 
+  padding:0; 
+  font-family:"Arial", sans-serif; 
+  background: linear-gradient(#dba5ff,#c58cff); 
+  height:100vh; 
+  display:flex; 
+  justify-content:center; 
+  align-items:center; 
+  overflow:hidden; 
+  text-align:center; 
+  position:relative; 
+}
+/* القلوب المتحركة */ 
+.heart { 
+  position:absolute; 
+  font-size:20px; 
+  color:#ff2d8d; 
+  animation: float 5s linear infinite; 
+  opacity:0.8; 
+} 
+@keyframes float { 
+  0% { transform:translateY(0) translateX(0); opacity:0.7; } 
+  50% { transform:translateY(-300px) translateX(50px); opacity:0.9; } 
+  100% { transform:translateY(-600px) translateX(-50px); opacity:0; } 
+} 
+.screen { 
+  display:none; 
+  width:90%; 
+  max-width:450px; 
+  z-index:2; 
+  position:relative; 
+} 
+.active { display:block; } 
+button { 
+  padding:12px 30px; 
+  border-radius:25px; 
+  border:none; 
+  font-size:20px; 
+  font-weight:bold; 
+  cursor:pointer; 
+  transition:0.3s; 
+} 
+button:hover { transform:scale(1.05); } 
+#start button { background:white; color:purple; } 
+#unlockBtn { width:90%; background:#a228ff; color:white; margin-top:10px; } 
+#nextMsgBtn, #nextSongBtn, #nextFinalBtn { width:90%; background:#ff4fa1; color:white; margin-top:20px; } 
+/* Cards */ 
+.card { 
+  background:white; 
+  padding:25px; 
+  border-radius:22px; 
+  box-shadow:0 0 25px rgba(0,0,0,0.15); 
+  position:relative; 
+  animation: slideUp 0.7s ease; 
+} 
+@keyframes slideUp { 
+  from { transform:translateY(50px); opacity:0;} 
+  to { transform:translateY(0); opacity:1;} 
+} 
+h2,h1 { color:#9b00d8; margin-bottom:15px; } 
+p { font-size:20px; color:#333; line-height:1.7; padding:0 10px; text-align:right; min-height:180px; } 
+input { width:85%; padding:12px; border-radius:15px; font-size:18px; border:2px solid #c58cff; outline:none; margin-bottom:15px; } 
+#wrong { color:red; margin-top:10px; display:none; } 
+</style> 
+</head> 
+<body>
+<!-- قلوب متحركة -->
+<script> 
+for(let i=0;i<20;i++){ 
+  let heart=document.createElement('div'); 
+  heart.className='heart'; 
+  heart.innerHTML='💗'; 
+  heart.style.left=Math.random()*100+'%'; 
+  heart.style.fontSize=(15+Math.random()*30)+'px'; 
+  heart.style.animationDuration=(3+Math.random()*5)+'s'; 
+  heart.style.animationDelay=(Math.random()*5)+'s'; 
+  document.body.appendChild(heart); 
+} 
+</script>
+
+<!-- شاشة البداية -->
+<div id="start" class="screen active"> 
+  <button onclick="showScreen('passwordScreen')">Next ⭐</button> 
+</div>
+
+<!-- شاشة الباسورد -->
+<div id="passwordScreen" class="screen"> 
+  <div class="card" id="passwordCard"> 
+    <h2>Enter Password 💖</h2> 
+    <input type="password" id="pass" placeholder="Enter your secret..."> 
+    <button id="unlockBtn" onclick="checkPassword()">Unlock💜</button> 
+    <p id="wrong">❌ كلمة السر غلط</p> 
+  </div> 
+  <button id="nextMsgBtn" style="display:none;" onclick="showScreen('messageScreen'); showMessage()">Next 💌</button> 
+</div>
+
+<!-- شاشة الرسالة التدريجية -->
+<div id="messageScreen" class="screen"> 
+  <div class="card" id="messageCard"> 
+    <h2>مناسبة دخولنا على 2026 ♥</h2> 
+    <p id="typingText"></p> 
+    <button id="nextSongBtn" style="display:none;" onclick="showScreen('songScreen')">Next 😍💗</button> 
+  </div> 
+</div>
+
+<!-- شاشة الأغنية -->
+<div id="songScreen" class="screen"> 
+  <div class="card" id="songCard"> 
+    <h2>:
+
+😂 اغنيه حزيه عارفك بتحبيهم يقلب🎵</h2> 
+    <audio id="song" controls autoplay> 
+      <source src="https://serv100.albumaty.com/2024/Albumaty.Com_tamr_aashwr_ana_mkrhtwsh.mp3" type="audio/mpeg"> 
+    </audio> 
+    <button id="nextFinalBtn" onclick="showScreen('finalScreen')">Next 💌</button> 
+  </div> 
+</div>
+
+<!-- شاشة النهاية -->
+<div id="finalScreen" class="screen"> 
+  <div class="card" id="finalCard" style="width:auto; display:inline-block; padding:20px;"> 
+    <h1>رسالة النهاية 💖</h1> 
+    <p> مهما ودتنا الدنيا ولفت بينا، هتفضلي دايمًا أغلى حد عندي يا روحي 💗💗 </p> 
+  </div> 
+</div>
+
+<script> 
+const messageLines = [ 
+  "خلاص دخلين على 2026 وانا معايا اجمل صديقه انا بحبها واجمل صدفه انا داخل بيها 2026", 
+  "اه هي صدفه جت في وقت مكناش نتوقعه بس الي اعرفو انها جت في وقتها المناسب", 
+  "ربنا يخليكي ليا يروحي ويدوم بينا الايام والسنين مش عارفين الزمن والدنيا مخبيلنا اي لسه", 
+  "بس لو جه يوم وخلاص بعدنا مهما كان السبب ودي حاجه مش اتمناها", 
+  "عموما عايزك تعرفي انك اجمل ذكري حاجه حدني فاكرها دايما لانك فعلا اول مره اشوف حد نضيف من جوه وعلي طبيعته", 
+  "الدنيا مش بتدينا كل يوم حد حلو مش حطول عليكي وحبيت اكتبلك الرساله دي بشكل الي اتني شايفاه ده شفتها علي النت الصراحه قلت والله متغلا عليكي يروحي 😂💗" 
+]; 
+
+function showScreen(id){ 
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); 
+  document.getElementById(id).classList.add("active"); 
+} 
+
+function checkPassword(){ 
+  let pass=document.getElementById("pass").value; 
+  if(pass==="1234"){ 
+    document.getElementById("passwordCard").style.display="none"; 
+    document.getElementById("wrong").style.display="none"; 
+    document.getElementById("nextMsgBtn").style.display="inline-block"; 
+  } else { 
+    document.getElementById("wrong").style.display="block"; 
+  } 
+} 
+
+function showMessage(){ 
+  const container = document.getElementById("typingText"); 
+  container.innerHTML=""; 
+  let i = 0; 
+  function showLine(){ 
+    if(i<messageLines.length){ 
+      container.innerHTML += messageLines[i] + "<br>"; 
+      i++; 
+      setTimeout(showLine, 700); // يظهر كل سطر بتأخير 
+    } else { 
+      document.getElementById("nextSongBtn").style.display="inline-block"; 
+    } 
+  } 
+  showLine(); 
+} 
+</script>
+</body> 
+</html>
